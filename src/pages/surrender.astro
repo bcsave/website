@@ -1,0 +1,94 @@
+---
+/**
+ * Surrendering a dog, as its own page.
+ *
+ * The form itself already lives at /os-form/, which is the address the old
+ * WordPress site used and which is still linked from elsewhere. This page is
+ * the thing in front of it: somebody about to give up their dog is usually
+ * having a bad week, and dropping them straight into a form with no context
+ * is a poor way to meet them.
+ *
+ * Every factual claim below — the fee waiver, that we cannot take every dog,
+ * that dogs stay in foster homes — is already stated elsewhere on the site or
+ * in BCSAVE's own FAQ. Nothing here is invented policy.
+ */
+import Base from "../layouts/Base.astro";
+import { forms } from "../data/links";
+import { url } from "../lib/url";
+---
+
+<Base
+  title="Surrender a Dog — Border Collie Save & Rescue"
+  description="Need to rehome a Border Collie? Here's how owner surrender works with BCSAVE, and what to tell us."
+>
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow">Owner surrender</p>
+      <h1 style="max-width: 20ch;">Needing to rehome a dog isn't a failure</h1>
+      <p class="lede">
+        People's circumstances change — illness, housing, money, a dog whose
+        needs outgrew the home they're in. Telling us early gives the dog a far
+        better landing than waiting until there's no option left.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background: var(--paper-warm);">
+    <div class="wrap">
+      <div class="cards cards--2">
+        <div class="panel">
+          <h2 style="font-size: clamp(1.2rem, 3vw, 1.5rem);">What happens</h2>
+          <p style="color: var(--ink-soft);">
+            You fill in the surrender form and a volunteer reads it. We'll ask
+            about the dog's history, health and how they are with people, other
+            dogs and children — not to judge, but because an honest picture is
+            what gets them the right home rather than a second return.
+          </p>
+          <p style="color: var(--ink-soft); margin-bottom: 0;">
+            If we can take them, they go into a foster home, get vetted, and
+            stay with us until the right adopter turns up. We have no kennels
+            and no building — every dog lives in somebody's house.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-size: clamp(1.2rem, 3vw, 1.5rem);">Before you write</h2>
+          <p style="color: var(--ink-soft);">
+            We're entirely volunteer-run and foster-based, so what we can take
+            depends on how many spare rooms we have that week. We can't say yes
+            to every dog, and we'd rather tell you that quickly than leave you
+            waiting.
+          </p>
+          <p style="color: var(--ink-soft); margin-bottom: 0;">
+            If it's urgent — you've lost housing, or the dog is at risk — say
+            so plainly at the top of the form.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row mt-2">
+        <a class="btn btn--ember" href={forms.surrender}>
+          Start the surrender form
+        </a>
+        <a class="btn btn--ghost" href={url("/faqs")}>Read the FAQs first</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="panel" style="max-width: 46rem;">
+        <h2 style="font-size: clamp(1.2rem, 3vw, 1.5rem);">This isn't your dog?</h2>
+        <p style="color: var(--ink-soft);">
+          If you've found a Border Collie running loose, that's something else
+          and it's time-sensitive.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--brand btn--block" href={url("/lostdog")}>
+            Found a stray dog
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

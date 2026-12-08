@@ -1,5 +1,6 @@
 ---
 import { url } from "../lib/url";
+import { shop } from "../data/links";
 /* Trailing slashes vary between dev and the built output, so normalize before
    comparing or /foster/ never matches /foster. Astro.url.pathname includes the
    base path ("/bcsave/foster"), so the links are compared after url() adds
@@ -15,9 +16,14 @@ const links = [
   { href: "/foster", label: "Foster" },
   { href: "/volunteer", label: "Volunteer" },
   { href: "/alumni", label: "Alumni" },
+  { href: "/forms", label: "Forms" },
   { href: "/faqs", label: "FAQs" },
   { href: "/about", label: "About" },
 ];
+
+// The shop is somebody else's site, so it is not in the list above — that
+// one is for internal paths and gets url() and aria-current applied.
+const shopUrl = shop;
 ---
 
 <header class="hdr">
@@ -63,6 +69,9 @@ const links = [
             </a>
           </li>
         ))}
+        <li>
+          <a href={shopUrl} rel="noopener" target="_blank">Shop</a>
+        </li>
         <li><a class="btn btn--ember" href={url("/donate")}>Donate</a></li>
       </ul>
     </nav>

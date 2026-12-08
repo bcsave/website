@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { forms, lostDogEmail } from "../data/links";
+import { url } from "../lib/url";
 
 /*
  * The old found-dog report was the one form on bcsave.org that really did run
@@ -146,7 +147,7 @@ const reportHref =
             with you.
           </p>
           <div class="btn-row">
-            <a class="btn btn--brand" href={forms.surrender}>
+            <a class="btn btn--brand" href={url("/surrender")}>
               Owner Surrender Questionnaire
             </a>
           </div>

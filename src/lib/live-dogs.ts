@@ -193,7 +193,7 @@ export async function refreshGrid(
   grid: HTMLElement,
   /**
    * Further grids to prune with the same answer. The page is split into
-   * Available, Coming soon and Trial & pending, and a dog adopted out of any
+   * Available, Coming soon and Trial Adoption, and a dog adopted out of any
    * of them has to go — but the feed is ~1.5MB and some visitors are on a
    * rural signal, so it gets read once and reused rather than fetched per
    * section. New arrivals still land in the main grid only.
@@ -223,7 +223,7 @@ export async function refreshGrid(
     const cards = Array.from(grid.querySelectorAll<HTMLLIElement>(".dog"));
 
     // "Already on the page" has to mean the whole page, not just this grid.
-    // The dogs flagged Coming soon or Trial & pending live in their own
+    // The dogs flagged Coming soon or Trial Adoption live in their own
     // sections now, so counting only this grid made every one of them look
     // like a brand-new arrival and appended a second copy of all 28.
     const onPage = new Set<string>(cards.map((c) => c.dataset.id ?? ""));

@@ -57,7 +57,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
       </p>
 
       {
-        /* Coming soon and Trial & pending sit below the available dogs, which
+        /* Coming soon and Trial Adoption sit below the available dogs, which
            on a normal day is thirty-odd cards — far enough down that nobody
            scrolling for a dog would ever learn they exist. This says they do
            and jumps straight to them. Counts are from the build and get
@@ -169,7 +169,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
       {
         onTrial.length > 0 && (
           <section class="dog-section" data-section="trial" id="trial">
-            <h2 class="dog-section__head">Trial &amp; pending</h2>
+            <h2 class="dog-section__head">Trial Adoption</h2>
             <p class="dog-section__note">
               Living with a family on a trial adoption, and most likely staying.
               You're welcome to apply anyway &mdash; if a trial doesn't work out
@@ -245,7 +245,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
   const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
   const grid = document.getElementById("dog-grid");
   // Everything the filters act on: the available grid plus the Coming soon
-  // and Trial & pending sections.
+  // and Trial Adoption sections.
   const sections = document.getElementById("dog-sections");
   const empty = document.getElementById("filter-empty");
   const count = document.getElementById("filter-count");

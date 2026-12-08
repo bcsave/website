@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { forms } from "../data/links";
+import { url } from "../lib/url";
 
 /*
  * Condensed from BCSAVE's own FAQ at bcsave.org/faqs/. Wording is tightened
@@ -74,7 +75,7 @@ const groups = [
       {
         q: "Do you adopt out of state?",
         a: [
-          "We prioritize adopters who can come to the DFW or Austin areas to meet our dogs and finalise locally.",
+          "We prioritize adopters who can come to the DFW or Austin areas to meet our dogs and finalize locally.",
           "We do adopt out of state, but not every dog — only those we think can succeed with the travel and transition. Out-of-state adopters go through additional interviews, and are responsible for arranging and paying for transport.",
           "Adopters may collect in person at no extra cost. Or a dog can fly as airline cargo — we've used American and Delta — at roughly $350–$450 or higher including the travel carrier. That's harder to arrange when temperatures are forecast above 85°F, and the adopter coordinates every part of it: crate, flight accessories, health certificate and the airline itself.",
           "Paid ground transporters are a third option, averaging $150–$175 with the dog on the road for one to four days. It isn't an option we're focusing on at the moment, but ask if it would make the difference.",
@@ -105,7 +106,7 @@ const groups = [
       {
         q: "Where are you located? Can we visit your facility?",
         a: [
-          "There's no facility. We're 100% foster based, with homes across Texas and occasionally in Oklahoma and Louisiana.",
+          "We don't have a shelter or facility. We're 100% foster based, with homes across Texas and — in rare cases — Oklahoma, Louisiana and other states.",
           "Most dogs go first to a staging foster for an initial assessment, then into a longer-term foster home until they're adopted.",
         ],
       },
@@ -231,7 +232,7 @@ function emphasise(text: string): string {
       </p>
       <div class="btn-row mt-2" style="justify-content: center;">
         <a class="btn btn--light" href={forms.adopt}>Adoption application</a>
-        <a class="btn btn--ghost" style="color: #fffdf9;" href={forms.surrender}>
+        <a class="btn btn--ghost" style="color: #fffdf9;" href={url("/surrender")}>
           Owner surrender
         </a>
       </div>

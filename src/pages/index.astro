@@ -2,12 +2,25 @@
 import { url } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import DogCard from "../components/DogCard.astro";
-import { dogs, featured, locations } from "../data/dogs";
+import { dogs, featured } from "../data/dogs";
+import alumni from "../data/alumni.json";
 import ServiceArea from "../components/ServiceArea.astro";
 import { forms, partners, shop } from "../data/links";
 
 const picks = featured(8);
-const regionCount = locations().length;
+/*
+ * "6 Texas regions" was never a real figure — the regions exist so
+ * ShelterManager can sort dogs, and they don't describe where the rescue
+ * operates. Dogs placed this year is a fact worth putting on the page.
+ *
+ * Named for the actual year rather than "this year" because the alumni feed
+ * only reaches back to August 2025: come January the count restarts and a
+ * label saying "this year" would quietly read as a collapse.
+ */
+const thisYear = String(new Date().getFullYear());
+const adoptedThisYear = (alumni as { adoptedMonth?: string }[]).filter(
+  (a) => a.adoptedMonth?.startsWith(thisYear)
+).length;
 const fees = [...new Set(dogs.map((d) => d.fee))].filter(Boolean).sort();
 
 /*
@@ -78,8 +91,8 @@ const covered = [
           <span class="stat__label">Dogs in our care</span>
         </div>
         <div class="stat">
-          <span class="stat__num">{regionCount}</span>
-          <span class="stat__label">Texas regions</span>
+          <span class="stat__num">{adoptedThisYear}</span>
+          <span class="stat__label">Adopted in {thisYear}</span>
         </div>
         <div class="stat">
           <span class="stat__num">100%</span>
@@ -270,27 +283,12 @@ const covered = [
   </section>
 
   <!-- ------------------------------------------------------------ about -- -->
-  <section class="section" id="about">
+  {/* The "Who we are" blurb lived here and duplicated the About page, so it
+      is gone. The stray-dog panel stays — it is the only route to the lost
+      dog page and the surrender form from the homepage. */}
+  <section class="section">
     <div class="wrap">
-      <div class="cards cards--2">
-        <div>
-          <p class="eyebrow">Who we are</p>
-          <h2>An all-volunteer rescue in Springtown, Texas</h2>
-          <p class="lede">
-            Border Collie Save and Rescue, Inc. is a 501(c)(3) nonprofit
-            dedicated to rescuing, rehabbing and rehoming Border Collies and
-            Border Collie mixes taken in throughout Texas and other states from
-            toxic or desperate situations.
-          </p>
-          <p class="lede">
-            Dogs go into foster homes where their medical needs are tended to,
-            they're spayed or neutered, given any physical and mental
-            rehabilitation they need, started on basic training, and given a
-            loving and safe place to live — before we place them with adopters
-            who genuinely meet that dog's needs.
-          </p>
-        </div>
-
+      <div class="cards">
         <div class="panel">
           <h3>Found a stray Border Collie?</h3>
           <p style="color: var(--ink-soft);">
@@ -301,7 +299,7 @@ const covered = [
             <a class="btn btn--brand btn--block" href={url("/lostdog")}>
               Found a dog
             </a>
-            <a class="btn btn--ghost btn--block" href={forms.surrender}>
+            <a class="btn btn--ghost btn--block" href={url("/surrender")}>
               Owner surrender
             </a>
           </div>

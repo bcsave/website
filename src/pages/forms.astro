@@ -1,0 +1,98 @@
+---
+/**
+ * Every application and request in one place.
+ *
+ * The four forms already have pages of their own at the paths the old
+ * WordPress site used, because links to those are in emails, Facebook posts
+ * and printed material and must keep working. This page doesn't replace them
+ * — it is the way in for somebody who doesn't already have a link, which is
+ * most people. Nothing here is a second copy of a form; each card sends you
+ * to the page that embeds the real ShelterManager one.
+ */
+import Base from "../layouts/Base.astro";
+import { asmForms } from "../data/links";
+import { url } from "../lib/url";
+
+const cards = [
+  {
+    key: "adopt",
+    title: "Adopt a dog",
+    blurb:
+      "Start here if you've seen a dog you'd like to meet, or if you'd just like us to match you with one. You don't have to pick a dog first.",
+  },
+  {
+    key: "foster",
+    title: "Foster a dog",
+    blurb:
+      "We have no kennels, so every dog we take in needs a spare room or a quiet corner. Fostering is what decides how many dogs we can say yes to.",
+  },
+  {
+    key: "volunteer",
+    title: "Volunteer",
+    blurb:
+      "Transport, home visits, photography, events, admin. Plenty of it has nothing to do with handling a dog, and some of it can be done from your sofa.",
+  },
+  {
+    key: "surrender",
+    title: "Surrender a dog",
+    blurb:
+      "If you can no longer keep your Border Collie, tell us about them. Asking for help is not a failure, and we would far rather hear from you early.",
+  },
+] as const;
+
+const byKey = Object.fromEntries(asmForms.map((f) => [f.key, f]));
+---
+
+<Base
+  title="Forms & Requests — Border Collie Save & Rescue"
+  description="Every BCSAVE application and request in one place: adopt, foster, volunteer, or surrender a dog."
+>
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow">Forms &amp; requests</p>
+      <h1 style="max-width: 18ch;">Everything you might need to send us</h1>
+      <p class="lede">
+        All of these go straight to the volunteers who read them. We're all
+        unpaid and doing this around jobs and families, so give us a few days
+        — and chase us if we've gone quiet.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background: var(--paper-warm);">
+    <div class="wrap">
+      <div class="cards cards--2">
+        {
+          cards.map((c) => (
+            <div class="panel">
+              <h2 style="font-size: clamp(1.2rem, 3vw, 1.5rem);">{c.title}</h2>
+              <p style="color: var(--ink-soft);">{c.blurb}</p>
+              <div class="btn-row">
+                <a class="btn btn--ember btn--block" href={url(byKey[c.key].path)}>
+                  {byKey[c.key].title}
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="panel" style="max-width: 46rem;">
+        <h2 style="font-size: clamp(1.2rem, 3vw, 1.5rem);">Found a dog that isn't yours?</h2>
+        <p style="color: var(--ink-soft);">
+          That's a different thing and it's urgent, so it has its own page with
+          what to check and who to call first.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--brand btn--block" href={url("/lostdog")}>
+            Found a stray dog
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
