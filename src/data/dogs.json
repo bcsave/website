@@ -1,5 +1,28 @@
 [
   {
+    "id": "337",
+    "slug": "riley-337",
+    "name": "Riley",
+    "sex": "Male",
+    "age": "6 months",
+    "weight": "20 lb",
+    "color": "Black & White",
+    "coat": "Rough (Medium)",
+    "energy": "Med/High",
+    "fixed": "No",
+    "heartworm": "",
+    "location": "North Texas (DFW)",
+    "fee": "$350",
+    "bio": "Riley (renamed Dasher by his foster) and his sister Ruby were stray puppies that were picked up by a good samaritan\n\nDasher is being fostered in Oak Point (DFW), TX",
+    "status": "coming-soon",
+    "images": [
+      "/dogs/riley-337-0",
+      "/dogs/riley-337-1",
+      "/dogs/riley-337-2",
+      "/dogs/riley-337-3"
+    ]
+  },
+  {
     "id": "336",
     "slug": "ruby-336",
     "name": "Ruby",
@@ -19,6 +42,27 @@
       "/dogs/ruby-336-0",
       "/dogs/ruby-336-1",
       "/dogs/ruby-336-2"
+    ]
+  },
+  {
+    "id": "335",
+    "slug": "sophie-335",
+    "name": "Sophie",
+    "sex": "Female",
+    "age": "9 months",
+    "weight": "24 lb",
+    "color": "Black & White",
+    "coat": "Rough (Medium)",
+    "energy": "Med/High",
+    "fixed": "Yes",
+    "heartworm": "Negative",
+    "location": "Upper Gulf Coast (Houston)",
+    "fee": "$350",
+    "bio": "Sophie was rescued from the euthanasia list at a Houston shelter.\n\nShe is being fostered in Houston, TX",
+    "status": "coming-soon",
+    "images": [
+      "/dogs/sophie-335-0",
+      "/dogs/sophie-335-1"
     ]
   },
   {
@@ -157,6 +201,31 @@
       "/dogs/luana-328-3",
       "/dogs/luana-328-4",
       "/dogs/luana-328-5"
+    ]
+  },
+  {
+    "id": "327",
+    "slug": "ripley-327",
+    "name": "Ripley",
+    "sex": "Female",
+    "age": "1 year",
+    "weight": "30 lb",
+    "color": "Brown Tri",
+    "coat": "Rough (Medium)",
+    "energy": "TBD",
+    "fixed": "Yes",
+    "heartworm": "Negative",
+    "location": "Central Texas (Waco)",
+    "fee": "$350",
+    "bio": "Riley is a super sweet, affectionate, and smart girl. She loves her belly rubs and nibbles on your hand when she isn't ready for you to stop. She is a ball of energy but has a subtle and calmer side to her as well. She is very affectionate and loves to lay on a lap and follow her person around. Riley loves to play with balls and stuffed toy - although she likes to remove squeakers, eyes and noses.\n\nRiley is crate trained and has made a lot of improvements in being housebroken with a good routine. She loves going on walks but can be pull towards things she's interested (like an object or smell), but is it isn't a hard or consistent pull and she is otherwise not too reactive to other things on leash and can be easily redirected with a correction. Riley is a young dog and would benefit from continued positive training and structure - she is smart and eager to please and loves to learn! One fun quirk about her is that when you tell her to sit she spins in a circle before sitting. She also likes to stand up on her back legs in-between your to get a belly rub.\n\nRiley is being fostered in El Campo, Tx (an hour SW of Houston)",
+    "status": "trial",
+    "images": [
+      "/dogs/ripley-327-0",
+      "/dogs/ripley-327-1",
+      "/dogs/ripley-327-2",
+      "/dogs/ripley-327-3",
+      "/dogs/ripley-327-4",
+      "/dogs/ripley-327-5"
     ]
   },
   {
@@ -551,31 +620,6 @@
     ]
   },
   {
-    "id": "289",
-    "slug": "ace-289",
-    "name": "Ace",
-    "sex": "Male",
-    "age": "1 year",
-    "weight": "48 lb",
-    "color": "Black & White",
-    "coat": "Rough (Medium)",
-    "energy": "TBD",
-    "fixed": "Yes",
-    "heartworm": "Negative",
-    "location": "Central Texas (Waco)",
-    "fee": "$300",
-    "bio": "Ace was abandoned as a stray and rescued by a good Samaritan that reached out to us for help.\n\nAce may start off a little shy, but once he feels comfortable, his affectionate and playful personality shines through. He loves greeting familiar faces, enjoys being outdoors, and would thrive with an active family who loves adventures, playtime, and fresh air.\n\nAce is a true Border Collie at heart — smart, energetic, and always ready to chase, herd, or puzzle his way into fun. He does especially well with another playful, energetic dog who can help him burn off all that enthusiasm. He’s also cat-friendly and lives peacefully with a cat now. Inside, Ace is chill; he’s housebroken, can be left alone without issue, and loves settling under the dining table or solving treat puzzles.\n\nWith his nose nudges, joyful energy, and loyal nature, Ace is the kind of dog who will bond deeply with his people and bring so much life to a home. He’s still getting comfortable with leashes and harnesses, but he’s learning and making progress every day. If you’re looking for a clever, loving companion to join you on life’s adventures, Ace may be your perfect match.\n\nSide note: he has gotten to the occasional tennis shoe or stray piece of paper laying around, but otherwise sticks to his toys. And when he's been fulfilled mentally/physically he pretty much ignores the \"enticing\" objects.",
-    "status": "trial",
-    "images": [
-      "/dogs/ace-289-0",
-      "/dogs/ace-289-1",
-      "/dogs/ace-289-2",
-      "/dogs/ace-289-3",
-      "/dogs/ace-289-4",
-      "/dogs/ace-289-5"
-    ]
-  },
-  {
     "id": "288",
     "slug": "sparky-288",
     "name": "Sparky",
@@ -710,6 +754,7 @@
     "location": "Unassigned",
     "fee": "$350",
     "bio": "The ACOTAR litter (IYKYK) - Azriel (M, 10 lbs), Cassian (M, 11 lbs), and Nesta (F, 10 lbs) were born to a stray border collie mama in early Feb and were rescued by a wildlife rehabilitation group. They have grown up to be an extremely sweet, friendly and playful little group and are ready to find their forever homes.\n\nAzriel: This sweet boy is the perfect mix of playful and loving. He’s always up for an adventure, but his favorite place to be is right by your side—your little shadow wherever you go.\n\nAzriel is incredibly affectionate and hands out a million kisses to anyone (human or dog) willing to accept them. He loves to play, explore, and then come right back for snuggles and attention.\n\nWith his friendly, loving nature, Azriel would make a wonderful addition to just about any home.\n\nAzriel is being fostered in Spring, TX",
+    "status": "trial",
     "images": [
       "/dogs/azriel-241-0",
       "/dogs/azriel-241-1",

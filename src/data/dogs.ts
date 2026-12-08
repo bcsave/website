@@ -23,6 +23,11 @@ export interface Dog {
    * asm-core.mjs. Absent for most dogs, which are simply available.
    */
   status?: DogStatus;
+  /**
+   * Flagged "Featured" in ShelterManager. Not a status — it changes nothing
+   * about the dog's card, only that the homepage leads with them.
+   */
+  featured?: boolean;
 }
 
 export type DogStatus = "coming-soon" | "trial";
@@ -103,12 +108,24 @@ export function locations(list: Dog[] = dogs): string[] {
  * lead with variety so the grid doesn't look like eight of the same litter.
  */
 export function featured(count = 8): Dog[] {
+  /*
+   * Anyone the rescue flagged "Featured" in ShelterManager comes first, in
+   * feed order. That is how a volunteer puts a particular dog on the front
+   * page without a developer: tag them, and the next build moves them up.
+   *
+   * The automatic pick below fills whatever is left, so flagging one dog
+   * promotes that dog rather than emptying the grid, and flagging none leaves
+   * the homepage exactly as it was.
+   */
+  const picked: Dog[] = dogs.filter((d) => d.featured).slice(0, count);
+  const alreadyPicked = new Set(picked.map((d) => d.id));
+
   const scored = [...dogs]
+    .filter((d) => !alreadyPicked.has(d.id))
     .filter((d) => d.bio && d.images.length)
     .sort((a, b) => b.images.length - a.images.length);
 
-  const picked: Dog[] = [];
-  const seenLocations = new Set<string>();
+  const seenLocations = new Set<string>(picked.map((d) => d.location));
 
   // First pass: one dog per region for geographic spread.
   for (const d of scored) {

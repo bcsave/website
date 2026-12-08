@@ -19,7 +19,7 @@ import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { ADOPTABLE_URL, fetchText, parseFeed, fetchPhoto, pool, prunePhotos } from "./lib/asm.mjs";
-import { flaggedUrl, STATUS_FLAGS, idsIn } from "../src/lib/asm-core.mjs";
+import { flaggedUrl, STATUS_FLAGS, FEATURED_FLAG, idsIn } from "../src/lib/asm-core.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const IMG_DIR = path.join(ROOT, "public", "dogs");
@@ -39,6 +39,28 @@ async function main() {
   // these dogs are already in the feed above — the flag only says how to show
   // them. A flag feed that fails to load leaves every dog unflagged rather
   // than failing the build: a missing badge is better than no site.
+  // Hand-picked dogs for the homepage. Nothing breaks if the flag is unused —
+  // the homepage falls back to choosing its own.
+  try {
+    const ids = new Set(idsIn(await fetchText(flaggedUrl(FEATURED_FLAG))));
+    let hit = 0;
+    for (const d of dogs) {
+      if (ids.has(String(d.id))) {
+        d.featured = true;
+        hit++;
+      }
+    }
+    if (ids.size === 0) {
+      console.log(
+        `  flag "${FEATURED_FLAG}": nobody flagged — the homepage will pick its own`
+      );
+    } else {
+      console.log(`  flag "${FEATURED_FLAG}": ${ids.size} flagged, ${hit} matched`);
+    }
+  } catch (err) {
+    console.warn(`  flag "${FEATURED_FLAG}" could not be read (${err.message}) — skipping`);
+  }
+
   for (const { flag, status } of STATUS_FLAGS) {
     try {
       const ids = new Set(idsIn(await fetchText(flaggedUrl(flag))));

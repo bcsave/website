@@ -38,6 +38,21 @@ export const flaggedUrl = (flag) =>
   `${ASM_BASE}?account=${ASM_ACCOUNT}&method=html_flagged_animals` +
   `&flag=${encodeURIComponent(flag)}`;
 
+/**
+ * Dogs the rescue wants on the front page.
+ *
+ * Not a status — it changes nothing about how a dog is shown on their card or
+ * in the list, only which ones lead the homepage. Flagging is how a volunteer
+ * picks them, so it needs no developer and no deploy: tag a dog in
+ * ShelterManager and the next build moves them up.
+ *
+ * The string has to match the flag's name in ShelterManager exactly. If it
+ * stops matching — renamed, deleted — the feed answers with an empty page
+ * that is byte-identical to a flag that never existed, so the fetch warns
+ * rather than quietly reverting to automatic picks.
+ */
+export const FEATURED_FLAG = "Featured";
+
 /** The flags that change how a dog is shown, and the status each maps to. */
 export const STATUS_FLAGS = [
   { flag: "Coming Soon", status: "coming-soon" },
