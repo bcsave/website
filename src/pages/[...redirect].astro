@@ -17,7 +17,6 @@
  */
 import { redirects } from "../data/redirects";
 import { url } from "../lib/url";
-import { NOINDEX_PREVIEW } from "../lib/indexing";
 
 export function getStaticPaths() {
   return Object.entries(redirects).map(([source, target]) => ({
@@ -39,7 +38,12 @@ const canonical = Astro.site && href.startsWith("/") ? new URL(href, Astro.site)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>This page has moved — Border Collie Save &amp; Rescue</title>
-    {NOINDEX_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    {/* Always noindex, whatever the rest of the site is doing. These stubs
+        exist so that links in old emails, Facebook posts and printed material
+        keep working — they are not content. There are ninety-odd of them and
+        their entire body is "this moved", so letting a search engine index
+        them would bury the real pages under near-identical thin ones. */}
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="bcsave-redirect" content={target} />
     <link rel="canonical" href={canonical} />
     <script is:inline define:vars={{ href }}>

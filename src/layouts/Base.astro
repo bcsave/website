@@ -6,7 +6,7 @@ import StickyCta from "../components/StickyCta.astro";
 import { url } from "../lib/url";
 
 // LAUNCH SWITCH for search-engine indexing — see src/lib/indexing.ts.
-import { NOINDEX_PREVIEW } from "../lib/indexing";
+import { NOINDEX_PREVIEW, isNoindexPage } from "../lib/indexing";
 
 interface Props {
   title: string;
@@ -35,8 +35,18 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    {/* Preview only — see NOINDEX_PREVIEW above. */}
-    {NOINDEX_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    {/* The whole site while in preview, or a page that opts out — see
+        src/lib/indexing.ts. */}
+    {(NOINDEX_PREVIEW || isNoindexPage(Astro.url.pathname)) && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
+
+    {/* One address per page, so a dog found through a search engine is the
+        same URL whoever links to it. Only emitted when the build knows its
+        own origin, which it does on GitHub Pages. */}
+    {Astro.site && (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    )}
 
     <meta name="theme-color" content="#16150f" />
     <meta property="og:title" content={title} />
